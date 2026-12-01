@@ -107,7 +107,7 @@ internal class ApiProviderTest : IokiApiModelTest() {
                 countryCode = "DE",
                 features = ApiProvider.Features.NONE,
                 paymentServiceProvider = createPayonePaymentServiceProvider(
-                    payoneTypes = listOf(ApiPayoneType.CARD),
+                    payoneTypes = listOf(ApiPayoneType.CARD, ApiPayoneType.PAYPAL),
                 ),
             ),
             providerWithPayone,
@@ -305,7 +305,7 @@ private val providerWithPayone =
   "name": "Ioki GmbH",
   "payment_service_provider": {
     "type": "payment_service_provider/payone",
-    "payone_payment_method_types": ["card"]
+    "payone_payment_method_types": ["card", "paypal"]
   },
   "country_code": "DE",
   "ride_payment_method_types": [],

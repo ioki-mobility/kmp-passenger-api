@@ -29,6 +29,7 @@ internal class ApiPayoneTypeTest {
         companion object {
             fun data(): Collection<Array<Any>> = listOf(
                 arrayOf(ApiPayoneType.CARD, "\"card\""),
+                arrayOf(ApiPayoneType.PAYPAL, "\"paypal\""),
                 arrayOf(ApiPayoneType.UNSUPPORTED, "\"unsupported\""),
             )
         }

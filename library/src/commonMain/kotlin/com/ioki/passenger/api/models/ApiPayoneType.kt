@@ -11,6 +11,9 @@ import kotlinx.serialization.encoding.Encoder
 public enum class ApiPayoneType {
     @SerialName(value = "card")
     CARD,
+
+    @SerialName(value = "paypal")
+    PAYPAL,
     UNSUPPORTED,
 }
 
@@ -21,6 +24,7 @@ internal object ApiPayoneTypeSerializer : KSerializer<ApiPayoneType> {
         encoder.encodeString(
             when (value) {
                 ApiPayoneType.CARD -> "card"
+                ApiPayoneType.PAYPAL -> "paypal"
                 ApiPayoneType.UNSUPPORTED -> "unsupported"
             },
         )
@@ -28,6 +32,7 @@ internal object ApiPayoneTypeSerializer : KSerializer<ApiPayoneType> {
 
     override fun deserialize(decoder: Decoder): ApiPayoneType = when (decoder.decodeString()) {
         "card" -> ApiPayoneType.CARD
+        "paypal" -> ApiPayoneType.PAYPAL
         else -> ApiPayoneType.UNSUPPORTED
     }
 }
