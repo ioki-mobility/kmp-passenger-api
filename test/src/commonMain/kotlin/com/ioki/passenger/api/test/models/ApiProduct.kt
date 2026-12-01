@@ -42,6 +42,7 @@ public fun createApiProduct(
     supportEmail: String? = null,
     supportWebsiteUrl: String? = null,
     supportPhoneNumber: String? = null,
+    availableRetryPaymentMethodTypes: Set<ApiProduct.PaymentMethodType> = emptySet(),
 ): ApiProduct = ApiProduct(
     id = id,
     version = version,
@@ -72,6 +73,7 @@ public fun createApiProduct(
     supportEmail = supportEmail,
     supportWebsiteUrl = supportWebsiteUrl,
     supportPhoneNumber = supportPhoneNumber,
+    availableRetryPaymentMethodTypes = availableRetryPaymentMethodTypes,
 )
 
 public fun createApiProductFeatures(
