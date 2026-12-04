@@ -10,6 +10,7 @@ import com.ioki.passenger.api.models.ApiLocation
 import com.ioki.passenger.api.models.ApiMatchingState
 import com.ioki.passenger.api.models.ApiOfferedSolution
 import com.ioki.passenger.api.models.ApiOption
+import com.ioki.passenger.api.models.ApiPassengerResponse
 import com.ioki.passenger.api.models.ApiPaymentMethodResponse
 import com.ioki.passenger.api.models.ApiRatingResponse
 import com.ioki.passenger.api.models.ApiRideResponse
@@ -22,7 +23,7 @@ public fun createApiRideResponse(
     productId: String = "",
     state: ApiBookingState = ApiBookingState.UNSUPPORTED,
     version: Int = 0,
-    passengers: List<ApiRideResponse.PassengerSelection> = emptyList(),
+    passengers: List<ApiPassengerResponse> = emptyList(),
     options: List<ApiOption> = emptyList(),
     cancellationReason: ApiCancellationReason? = null,
     vehicleApproachedPickup: Boolean = false,
@@ -107,18 +108,6 @@ public fun createApiRideResponse(
     hasTicketingVouchers = hasTicketingVouchers,
     availableBookingPaymentMethodTypes = availableBookingPaymentMethodTypes,
     availableTipPaymentMethodTypes = availableTipPaymentMethodTypes,
-)
-
-public fun createApiRideResponsePassengerSelection(
-    type: String = "",
-    options: List<ApiOption> = emptyList(),
-    firstName: String? = null,
-    lastName: String? = null,
-): ApiRideResponse.PassengerSelection = ApiRideResponse.PassengerSelection(
-    type = type,
-    options = options,
-    firstName = firstName,
-    lastName = lastName,
 )
 
 public fun createApiRideResponseRoute(track: String? = null): ApiRideResponse.Route =

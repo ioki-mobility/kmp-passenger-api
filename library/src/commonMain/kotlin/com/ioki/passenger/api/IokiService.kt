@@ -70,6 +70,7 @@ import com.ioki.passenger.api.models.ApiRideRequest
 import com.ioki.passenger.api.models.ApiRideResponse
 import com.ioki.passenger.api.models.ApiRideSeriesRequest
 import com.ioki.passenger.api.models.ApiRideSeriesResponse
+import com.ioki.passenger.api.models.ApiRideTemplateResponse
 import com.ioki.passenger.api.models.ApiScheduleResponse
 import com.ioki.passenger.api.models.ApiSettleDebitRequest
 import com.ioki.passenger.api.models.ApiStationResponse
@@ -101,7 +102,6 @@ import com.ioki.result.Result
 import io.ktor.client.call.body
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
-import io.ktor.client.request.request
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.isSuccess
 import io.ktor.utils.io.ClosedByteChannelException
@@ -200,6 +200,8 @@ public interface UserService {
     public suspend fun updateLanguage(): ApiResult<Unit>
 
     public suspend fun userLocations(request: ApiUserLocationsRequest): ApiResult<List<ApiUserLocation>>
+
+    public suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse>
 }
 
 public interface MarketingService {
@@ -926,6 +928,11 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
     override suspend fun getNotification(id: String): ApiResult<ApiNotificationResponse> =
         apiCall<ApiBody<ApiNotificationResponse>, ApiNotificationResponse> {
             getNotification(id)
+        }
+
+    override suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse> =
+        apiCall<ApiBody<ApiRideTemplateResponse>, ApiRideTemplateResponse> {
+            getRideTemplate()
         }
 
     private suspend inline fun <reified R, reified T> apiCall(

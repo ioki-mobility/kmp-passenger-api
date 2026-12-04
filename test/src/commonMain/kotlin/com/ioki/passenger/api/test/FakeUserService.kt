@@ -4,6 +4,7 @@ import com.ioki.passenger.api.UserService
 import com.ioki.passenger.api.models.ApiAuthenticatedUserResponse
 import com.ioki.passenger.api.models.ApiRequestTokenRequest
 import com.ioki.passenger.api.models.ApiRequestTokenResponse
+import com.ioki.passenger.api.models.ApiRideTemplateResponse
 import com.ioki.passenger.api.models.ApiUpdateClaimRequest
 import com.ioki.passenger.api.models.ApiUpdateUserRequest
 import com.ioki.passenger.api.models.ApiUserFlagsRequest
@@ -34,4 +35,6 @@ public open class FakeUserService : UserService {
 
     override suspend fun userLocations(request: ApiUserLocationsRequest): ApiResult<List<ApiUserLocation>> =
         error("Not overridden")
+
+    override suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse> = error("Not overridden")
 }
