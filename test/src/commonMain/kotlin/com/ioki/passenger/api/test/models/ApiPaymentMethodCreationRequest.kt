@@ -16,8 +16,12 @@ public fun createApiPaymentMethodCreationRequestDetails(
     stripePaymentMethodId: String? = null,
     braintreeNonce: String? = null,
     paypalSecureElement: String? = null,
+    wallet: String? = null,
+    walletToken: String? = null,
 ): ApiPaymentMethodCreationRequest.Details = ApiPaymentMethodCreationRequest.Details(
     stripePaymentMethodId = stripePaymentMethodId,
     braintreeNonce = braintreeNonce,
     paypalSecureElement = paypalSecureElement,
+    wallet = wallet,
+    walletToken = walletToken,
 )

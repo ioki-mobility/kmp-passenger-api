@@ -19,6 +19,7 @@ import com.ioki.passenger.api.models.ApiChargeResponse
 import com.ioki.passenger.api.models.ApiClientChallengeRequest
 import com.ioki.passenger.api.models.ApiClientInfoResponse
 import com.ioki.passenger.api.models.ApiCreateLogPayPaymentMethodRequest
+import com.ioki.passenger.api.models.ApiCreatePayOnePaymentMethodRequest
 import com.ioki.passenger.api.models.ApiCreateTipRequest
 import com.ioki.passenger.api.models.ApiDeviceRequest
 import com.ioki.passenger.api.models.ApiDeviceResponse
@@ -43,6 +44,8 @@ import com.ioki.passenger.api.models.ApiNotificationResponse
 import com.ioki.passenger.api.models.ApiPassengerSelectionRequest
 import com.ioki.passenger.api.models.ApiPaymentMethodCreationRequest
 import com.ioki.passenger.api.models.ApiPaymentMethodResponse
+import com.ioki.passenger.api.models.ApiPayOneType
+import com.ioki.passenger.api.models.ApiPayOneUrlResponse
 import com.ioki.passenger.api.models.ApiPaypalClientTokenResponse
 import com.ioki.passenger.api.models.ApiPersonalDiscountPurchaseRequest
 import com.ioki.passenger.api.models.ApiPersonalDiscountResponse
@@ -153,6 +156,7 @@ public interface IokiService :
     GetPaymentService,
     RedeemService,
     LogPayService,
+    PayOneService,
     StripeService,
     PayPalService,
     PaymentService,
@@ -311,6 +315,12 @@ public interface LogPayService {
     public suspend fun createLogPayCustomer(request: ApiLogPayAccountRequest): ApiResult<ApiLogPayUrlResponse>
 
     public suspend fun getLogPayUrl(paymentMethodType: ApiLogPayType): ApiResult<ApiLogPayUrlResponse>
+}
+
+public interface PayOneService {
+    public suspend fun getPayOneUrl(paymentMethodType: ApiPayOneType): ApiResult<ApiPayOneUrlResponse>
+
+    public suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse>
 }
 
 public interface StripeService {
@@ -674,6 +684,11 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
             getLogPayUrl(body = ApiBody(ApiCreateLogPayPaymentMethodRequest(paymentMethodType)))
         }
 
+    override suspend fun getPayOneUrl(paymentMethodType: ApiPayOneType): ApiResult<ApiPayOneUrlResponse> =
+        apiCall<ApiBody<ApiPayOneUrlResponse>, ApiPayOneUrlResponse> {
+            getPayOneUrl(body = ApiBody(ApiCreatePayOnePaymentMethodRequest(paymentMethodType)))
+        }
+
     override suspend fun updateUserFlags(request: ApiUserFlagsRequest): ApiResult<ApiAuthenticatedUserResponse> =
         apiCall<ApiBody<ApiAuthenticatedUserResponse>, ApiAuthenticatedUserResponse> {
             updateUserFlags(body = ApiBody(request))
@@ -768,6 +783,22 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
     override suspend fun requestStripeSetupIntent(): ApiResult<ApiStripeSetupIntentResponse> =
         apiCall<ApiBody<ApiStripeSetupIntentResponse>, ApiStripeSetupIntentResponse> {
             requestStripeSetupIntent()
+        }
+
+    override suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse> =
+        apiCall<ApiBody<ApiPaymentMethodResponse>, ApiPaymentMethodResponse> {
+            val data = ApiPaymentMethodCreationRequest(
+                paymentMethodType = "payone",
+                attached = false,
+                details = ApiPaymentMethodCreationRequest.Details(
+                    stripePaymentMethodId = null,
+                    braintreeNonce = null,
+                    paypalSecureElement = null,
+                    wallet = "google_pay",
+                    walletToken = walletToken,
+                ),
+            )
+            createPaymentMethod(body = ApiBody(data))
         }
 
     override suspend fun createPaymentMethodFromStripePaymentMethod(

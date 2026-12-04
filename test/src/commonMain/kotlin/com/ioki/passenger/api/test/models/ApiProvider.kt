@@ -3,6 +3,7 @@ package com.ioki.passenger.api.test.models
 import com.ioki.passenger.api.models.ApiAvatar
 import com.ioki.passenger.api.models.ApiLogPayType
 import com.ioki.passenger.api.models.ApiOfferedCreditPackage
+import com.ioki.passenger.api.models.ApiPayOneType
 import com.ioki.passenger.api.models.ApiProvider
 import com.ioki.passenger.api.models.ApiProvider.PaymentMethodType
 import com.ioki.passenger.api.models.ApiStripeType
@@ -56,6 +57,16 @@ public fun createLogPayPaymentServiceProvider(
 ): PaymentServiceProvider.LogPay = PaymentServiceProvider.LogPay(
     logPayTypes = logPayTypes,
     useLegacyPaypalFlow = useLegacyPaypalFlow,
+)
+
+public fun createPayOnePaymentServiceProvider(
+    payOneTypes: List<ApiPayOneType>? = null,
+    googlePaySupported: Boolean = false,
+    googlePayGatewayMerchantId: String? = null,
+): PaymentServiceProvider.PayOne = PaymentServiceProvider.PayOne(
+    payOneTypes = payOneTypes,
+    googlePaySupported = googlePaySupported,
+    googlePayGatewayMerchantId = googlePayGatewayMerchantId,
 )
 
 public fun createApiProviderCreditOptions(
