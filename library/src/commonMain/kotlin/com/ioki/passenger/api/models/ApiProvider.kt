@@ -171,8 +171,8 @@ internal object PaymentServiceProviderSerializer : KSerializer<PaymentServicePro
             encoder.encodeNullableSerializableValue(PaymentServiceProvider.Stripe.serializer(), value)
         is PaymentServiceProvider.LogPay ->
             encoder.encodeNullableSerializableValue(PaymentServiceProvider.LogPay.serializer(), value)
-        is PaymentServiceProvider.Payone ->
-            encoder.encodeNullableSerializableValue(PaymentServiceProvider.Payone.serializer(), value)
+        is PaymentServiceProvider.PayOne ->
+            encoder.encodeNullableSerializableValue(PaymentServiceProvider.PayOne.serializer(), value)
         else -> encoder.encodeNullableSerializableValue(NothingSerializer(), null)
     }
 
@@ -186,7 +186,7 @@ internal object PaymentServiceProviderSerializer : KSerializer<PaymentServicePro
             "payment_service_provider/logpay" ->
                 input.json.decodeFromJsonElement(PaymentServiceProvider.LogPay.serializer(), element)
             "payment_service_provider/payone" ->
-                input.json.decodeFromJsonElement(PaymentServiceProvider.Payone.serializer(), element)
+                input.json.decodeFromJsonElement(PaymentServiceProvider.PayOne.serializer(), element)
             else -> null
         }
     }
@@ -208,7 +208,7 @@ public sealed class PaymentServiceProvider {
     ) : PaymentServiceProvider()
 
     @Serializable
-    public data class Payone(
-        @SerialName(value = "payone_payment_method_types") val payoneTypes: List<ApiPayoneType>?,
+    public data class PayOne(
+        @SerialName(value = "payone_payment_method_types") val payOneTypes: List<ApiPayOneType>?,
     ) : PaymentServiceProvider()
 }

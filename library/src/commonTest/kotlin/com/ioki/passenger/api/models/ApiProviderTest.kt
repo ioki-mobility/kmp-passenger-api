@@ -3,7 +3,7 @@ package com.ioki.passenger.api.models
 import com.ioki.passenger.api.models.ApiProvider.PaymentMethodType
 import com.ioki.passenger.api.test.models.createApiProvider
 import com.ioki.passenger.api.test.models.createLogPayPaymentServiceProvider
-import com.ioki.passenger.api.test.models.createPayonePaymentServiceProvider
+import com.ioki.passenger.api.test.models.createPayOnePaymentServiceProvider
 import com.ioki.passenger.api.test.models.createStripePaymentServiceProvider
 import kotlin.test.Test
 
@@ -100,17 +100,17 @@ internal class ApiProviderTest : IokiApiModelTest() {
     }
 
     @Test
-    fun serializationPayonePSP() {
+    fun serializationPayOnePSP() {
         testJsonStringCanBeConvertedToModel(
             createApiProvider(
                 name = "Ioki GmbH",
                 countryCode = "DE",
                 features = ApiProvider.Features.NONE,
-                paymentServiceProvider = createPayonePaymentServiceProvider(
-                    payoneTypes = listOf(ApiPayoneType.CARD, ApiPayoneType.PAYPAL),
+                paymentServiceProvider = createPayOnePaymentServiceProvider(
+                    payOneTypes = listOf(ApiPayOneType.CARD, ApiPayOneType.PAYPAL),
                 ),
             ),
-            providerWithPayone,
+            providerWithPayOne,
         )
     }
 
@@ -299,7 +299,7 @@ private val providerUnknownPSP =
 }
 """
 
-private val providerWithPayone =
+private val providerWithPayOne =
     """
 {
   "name": "Ioki GmbH",

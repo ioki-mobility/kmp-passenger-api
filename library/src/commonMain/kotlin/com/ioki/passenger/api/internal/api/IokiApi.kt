@@ -10,7 +10,7 @@ import com.ioki.passenger.api.models.ApiCancellationVoucherRequest
 import com.ioki.passenger.api.models.ApiCaptchaRequest
 import com.ioki.passenger.api.models.ApiClientChallengeRequest
 import com.ioki.passenger.api.models.ApiCreateLogPayPaymentMethodRequest
-import com.ioki.passenger.api.models.ApiCreatePayonePaymentMethodRequest
+import com.ioki.passenger.api.models.ApiCreatePayOnePaymentMethodRequest
 import com.ioki.passenger.api.models.ApiCreateTipRequest
 import com.ioki.passenger.api.models.ApiDeviceRequest
 import com.ioki.passenger.api.models.ApiDoorStateChangeRequest
@@ -302,7 +302,7 @@ internal class IokiApi(private val client: IokiHttpClient, private val authHeade
             setBody(body)
         }
 
-    suspend fun getPayoneUrl(body: ApiBody<ApiCreatePayonePaymentMethodRequest>): HttpResponse =
+    suspend fun getPayOneUrl(body: ApiBody<ApiCreatePayOnePaymentMethodRequest>): HttpResponse =
         client.post("/api/passenger/payone/payment_method") {
             header("Authorization", accessToken)
             setBody(body)
