@@ -15,7 +15,7 @@ public data class ApiRideResponse(
     @SerialName(value = "product_id") val productId: String,
     val state: ApiBookingState = ApiBookingState.UNSUPPORTED,
     override val version: Int,
-    val passengers: List<PassengerSelection>,
+    val passengers: List<ApiPassengerResponse>,
     @SerialName(value = "options") val options: List<ApiOption>,
     @SerialName(value = "cancellation_reason")
     @Serializable(with = ApiCancellationReasonSerializer::class)
@@ -60,15 +60,6 @@ public data class ApiRideResponse(
     @SerialName(value = "available_tip_payment_method_types")
     val availableTipPaymentMethodTypes: List<PaymentMethodType>?,
 ) : Entity {
-    @Serializable
-    public data class PassengerSelection(
-        val type: String,
-        val options: List<ApiOption>,
-        @SerialName(value = "first_name")
-        val firstName: String?,
-        @SerialName(value = "last_name")
-        val lastName: String?,
-    )
 
     @Serializable(with = RideResponsePaymentMethodTypeSerializer::class)
     public enum class PaymentMethodType {

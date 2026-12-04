@@ -4,6 +4,7 @@ import com.ioki.passenger.api.models.ApiRideResponse.PaymentMethodType
 import com.ioki.passenger.api.test.models.createApiFareResponse
 import com.ioki.passenger.api.test.models.createApiLocation
 import com.ioki.passenger.api.test.models.createApiMatchingState
+import com.ioki.passenger.api.test.models.createApiPassengerResponse
 import com.ioki.passenger.api.test.models.createApiPaymentMethodResponse
 import com.ioki.passenger.api.test.models.createApiVehicle
 import kotlin.test.Test
@@ -19,7 +20,7 @@ internal class ApiRideResponseTest : IokiApiModelTest() {
                 state = ApiBookingState.SEARCHING,
                 version = 1,
                 passengers = listOf(
-                    ApiRideResponse.PassengerSelection(
+                    createApiPassengerResponse(
                         type = "adult",
                         options = listOf(
                             ApiOption(slug = "wheelchair", value = AnyValue.BooleanValue(false)),
@@ -31,10 +32,8 @@ internal class ApiRideResponseTest : IokiApiModelTest() {
                             ),
                             ApiOption(slug = "blue_badge", value = AnyValue.BooleanValue(true)),
                         ),
-                        firstName = null,
-                        lastName = null,
                     ),
-                    ApiRideResponse.PassengerSelection(
+                    createApiPassengerResponse(
                         type = "child",
                         options = listOf(
                             ApiOption(slug = "wheelchair", value = AnyValue.BooleanValue(true)),
