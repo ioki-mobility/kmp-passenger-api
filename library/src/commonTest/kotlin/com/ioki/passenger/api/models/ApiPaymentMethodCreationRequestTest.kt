@@ -5,7 +5,7 @@ import kotlin.test.Test
 internal class ApiPaymentMethodCreationRequestTest : IokiApiModelTest() {
     @Test
     fun serializationMinimal() {
-        testJsonStringCanBeConvertedToModel(
+        val model =
             ApiPaymentMethodCreationRequest(
                 paymentMethodType = "stripe",
                 attached = true,
@@ -14,14 +14,14 @@ internal class ApiPaymentMethodCreationRequestTest : IokiApiModelTest() {
                     braintreeNonce = null,
                     paypalSecureElement = null,
                 ),
-            ),
-            paymentMethodCreationRequestMinimal,
-        )
+            )
+        testJsonStringCanBeConvertedToModel(model, paymentMethodCreationRequestMinimal)
+        testModelCanBeConvertedToJsonString(paymentMethodCreationRequestMinimal, model)
     }
 
     @Test
     fun serialization() {
-        testJsonStringCanBeConvertedToModel(
+        val model =
             ApiPaymentMethodCreationRequest(
                 paymentMethodType = "stripe",
                 attached = true,
@@ -30,9 +30,27 @@ internal class ApiPaymentMethodCreationRequestTest : IokiApiModelTest() {
                     braintreeNonce = "braintree_nonce",
                     paypalSecureElement = "paypal_secure_element",
                 ),
-            ),
-            paymentMethodCreationRequest,
-        )
+            )
+        testJsonStringCanBeConvertedToModel(model, paymentMethodCreationRequest)
+        testModelCanBeConvertedToJsonString(paymentMethodCreationRequest, model)
+    }
+
+    @Test
+    fun serializationPayOneGooglePay() {
+        val model =
+            ApiPaymentMethodCreationRequest(
+                paymentMethodType = "payone",
+                attached = false,
+                details = ApiPaymentMethodCreationRequest.Details(
+                    stripePaymentMethodId = null,
+                    braintreeNonce = null,
+                    paypalSecureElement = null,
+                    wallet = "google_pay",
+                    walletToken = "{\"signature\":\"abc\"}",
+                ),
+            )
+        testJsonStringCanBeConvertedToModel(model, paymentMethodCreationRequestPayOneGooglePay)
+        testModelCanBeConvertedToJsonString(paymentMethodCreationRequestPayOneGooglePay, model)
     }
 }
 
@@ -55,6 +73,18 @@ private val paymentMethodCreationRequest =
     "stripe_payment_method_id": "stripe_method_id",
     "braintree_nonce": "braintree_nonce",
     "paypal_secure_element": "paypal_secure_element"
+  }
+}
+"""
+
+private val paymentMethodCreationRequestPayOneGooglePay =
+    """
+{
+  "payment_method_type": "payone",
+  "attached": false,
+  "details": {
+    "wallet": "google_pay",
+    "wallet_token": "{\"signature\":\"abc\"}"
   }
 }
 """

@@ -14,5 +14,7 @@ public data class ApiPaymentMethodCreationRequest(
         @SerialName(value = "stripe_payment_method_id") val stripePaymentMethodId: String?,
         @SerialName(value = "braintree_nonce") val braintreeNonce: String?,
         @SerialName(value = "paypal_secure_element") val paypalSecureElement: String?,
+        @SerialName(value = "wallet") val wallet: String? = null,
+        @SerialName(value = "wallet_token") val walletToken: String? = null,
     )
 }

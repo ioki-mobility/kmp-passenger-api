@@ -108,9 +108,28 @@ internal class ApiProviderTest : IokiApiModelTest() {
                 features = ApiProvider.Features.NONE,
                 paymentServiceProvider = createPayOnePaymentServiceProvider(
                     payOneTypes = listOf(ApiPayOneType.CARD, ApiPayOneType.PAYPAL),
+                    googlePaySupported = true,
+                    googlePayGatewayMerchantId = "test-terminal-id",
                 ),
             ),
             providerWithPayOne,
+        )
+    }
+
+    @Test
+    fun serializationPayOnePSPWithoutGooglePay() {
+        testJsonStringCanBeConvertedToModel(
+            createApiProvider(
+                name = "Ioki GmbH",
+                countryCode = "DE",
+                features = ApiProvider.Features.NONE,
+                paymentServiceProvider = createPayOnePaymentServiceProvider(
+                    payOneTypes = listOf(ApiPayOneType.CARD, ApiPayOneType.PAYPAL),
+                    googlePaySupported = false,
+                    googlePayGatewayMerchantId = null,
+                ),
+            ),
+            providerWithPayOneWithoutGooglePay,
         )
     }
 
@@ -305,7 +324,43 @@ private val providerWithPayOne =
   "name": "Ioki GmbH",
   "payment_service_provider": {
     "type": "payment_service_provider/payone",
-    "payone_payment_method_types": ["card", "paypal"]
+    "payone_payment_method_types": ["card", "paypal"],
+    "google_pay_supported": true,
+    "google_pay_gateway_merchant_id": "test-terminal-id"
+  },
+  "country_code": "DE",
+  "ride_payment_method_types": [],
+  "ticketing_payment_method_types": [],
+  "service_credit_payment_method_types": [],
+  "personal_discount_payment_method_types": [],
+  "tip_payment_method_types": [],
+  "custom_urls": [],
+  "features": {
+    "non_purchasable_personal_discounts": false,
+    "payment": false,
+    "promo_codes": false,
+    "purchasable_personal_discounts": false,
+    "service_credits": false,
+    "analytics_tracking": false,
+    "user_email_required": false,
+    "marketing_automation": false,
+    "newsletter": false,
+    "receipts": false,
+    "apply_for_non_purchasable_personal_discounts": false,
+    "tickets": false
+  }
+}
+"""
+
+private val providerWithPayOneWithoutGooglePay =
+    """
+{
+  "name": "Ioki GmbH",
+  "payment_service_provider": {
+    "type": "payment_service_provider/payone",
+    "payone_payment_method_types": ["card", "paypal"],
+    "google_pay_supported": false,
+    "google_pay_gateway_merchant_id": null
   },
   "country_code": "DE",
   "ride_payment_method_types": [],

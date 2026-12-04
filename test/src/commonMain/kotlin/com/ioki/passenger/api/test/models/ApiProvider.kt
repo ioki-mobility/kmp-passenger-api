@@ -61,8 +61,12 @@ public fun createLogPayPaymentServiceProvider(
 
 public fun createPayOnePaymentServiceProvider(
     payOneTypes: List<ApiPayOneType>? = null,
+    googlePaySupported: Boolean = false,
+    googlePayGatewayMerchantId: String? = null,
 ): PaymentServiceProvider.PayOne = PaymentServiceProvider.PayOne(
     payOneTypes = payOneTypes,
+    googlePaySupported = googlePaySupported,
+    googlePayGatewayMerchantId = googlePayGatewayMerchantId,
 )
 
 public fun createApiProviderCreditOptions(

@@ -210,5 +210,7 @@ public sealed class PaymentServiceProvider {
     @Serializable
     public data class PayOne(
         @SerialName(value = "payone_payment_method_types") val payOneTypes: List<ApiPayOneType>?,
+        @SerialName(value = "google_pay_supported") val googlePaySupported: Boolean,
+        @SerialName(value = "google_pay_gateway_merchant_id") val googlePayGatewayMerchantId: String?,
     ) : PaymentServiceProvider()
 }

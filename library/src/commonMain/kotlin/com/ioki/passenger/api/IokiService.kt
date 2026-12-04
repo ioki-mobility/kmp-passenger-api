@@ -319,6 +319,8 @@ public interface LogPayService {
 
 public interface PayOneService {
     public suspend fun getPayOneUrl(paymentMethodType: ApiPayOneType): ApiResult<ApiPayOneUrlResponse>
+
+    public suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse>
 }
 
 public interface StripeService {
@@ -781,6 +783,22 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
     override suspend fun requestStripeSetupIntent(): ApiResult<ApiStripeSetupIntentResponse> =
         apiCall<ApiBody<ApiStripeSetupIntentResponse>, ApiStripeSetupIntentResponse> {
             requestStripeSetupIntent()
+        }
+
+    override suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse> =
+        apiCall<ApiBody<ApiPaymentMethodResponse>, ApiPaymentMethodResponse> {
+            val data = ApiPaymentMethodCreationRequest(
+                paymentMethodType = "payone",
+                attached = false,
+                details = ApiPaymentMethodCreationRequest.Details(
+                    stripePaymentMethodId = null,
+                    braintreeNonce = null,
+                    paypalSecureElement = null,
+                    wallet = "google_pay",
+                    walletToken = walletToken,
+                ),
+            )
+            createPaymentMethod(body = ApiBody(data))
         }
 
     override suspend fun createPaymentMethodFromStripePaymentMethod(
