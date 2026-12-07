@@ -1,7 +1,12 @@
 package com.ioki.passenger.api.models
 
+import com.ioki.passenger.api.models.ApiProduct.PaymentMethodType
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 
 @Serializable
 public data class ApiProduct(
@@ -53,7 +58,16 @@ public data class ApiProduct(
     val supportWebsiteUrl: String?,
     @SerialName(value = "support_phone_number")
     val supportPhoneNumber: String?,
+    @SerialName(value = "available_retry_payment_method_types")
+    val availableRetryPaymentMethodTypes: Set<PaymentMethodType>,
 ) : Entity {
+    @Serializable(with = ProductPaymentMethodTypeSerializer::class)
+    public enum class PaymentMethodType {
+        @SerialName(value = "psp_provided")
+        PSP_PROVIDED,
+        UNSUPPORTED,
+    }
+
     @Serializable
     public data class Features(
         @SerialName(value = "multiple_booking_solutions")
@@ -201,5 +215,23 @@ public data class ApiProduct(
         @SerialName(value = "string")
         STRING,
         UNSUPPORTED,
+    }
+}
+
+internal object ProductPaymentMethodTypeSerializer : KSerializer<PaymentMethodType> {
+    override val descriptor = String.serializer().descriptor
+
+    override fun deserialize(decoder: Decoder): PaymentMethodType = when (decoder.decodeString()) {
+        "psp_provided" -> PaymentMethodType.PSP_PROVIDED
+        else -> PaymentMethodType.UNSUPPORTED
+    }
+
+    override fun serialize(encoder: Encoder, value: PaymentMethodType) {
+        encoder.encodeString(
+            when (value) {
+                PaymentMethodType.PSP_PROVIDED -> "psp_provided"
+                PaymentMethodType.UNSUPPORTED -> "unsupported"
+            },
+        )
     }
 }

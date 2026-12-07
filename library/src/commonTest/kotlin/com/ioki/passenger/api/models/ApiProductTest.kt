@@ -89,6 +89,10 @@ internal class ApiProductTest : IokiApiModelTest() {
                 supportEmail = "support@example.com",
                 supportWebsiteUrl = "https://example.com/support_url.html",
                 supportPhoneNumber = "+16465550192",
+                availableRetryPaymentMethodTypes = setOf(
+                    ApiProduct.PaymentMethodType.PSP_PROVIDED,
+                    ApiProduct.PaymentMethodType.UNSUPPORTED,
+                ),
                 features = ApiProduct.Features(
                     multipleBookingSolutions = true,
                     serialBooking = true,
@@ -226,6 +230,7 @@ internal class ApiProductTest : IokiApiModelTest() {
                 supportEmail = null,
                 supportWebsiteUrl = null,
                 supportPhoneNumber = null,
+                availableRetryPaymentMethodTypes = emptySet(),
                 features =
                 ApiProduct.Features(
                     multipleBookingSolutions = true,
@@ -359,6 +364,7 @@ private val productMinimal =
     "show_autonomous_onboarding": false,
     "passenger_note_to_driver": false
   },
+  "available_retry_payment_method_types": [],
   "passenger_options": [
     {
       "data_type":"boolean",
@@ -535,6 +541,7 @@ private val product =
   "support_email": "support@example.com",
   "support_website_url": "https://example.com/support_url.html",
   "support_phone_number": "+16465550192",
+  "available_retry_payment_method_types": ["psp_provided", "foo"],
   "passenger_options": [
     {
       "data_type":"boolean",
