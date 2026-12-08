@@ -1,5 +1,6 @@
 package com.ioki.passenger.api.models
 
+import com.ioki.passenger.api.test.models.createApiCreatePayOnePaymentMethodRequest
 import kotlin.test.Test
 
 internal class ApiCreatePayOnePaymentMethodRequestTest : IokiApiModelTest() {
@@ -7,10 +8,10 @@ internal class ApiCreatePayOnePaymentMethodRequestTest : IokiApiModelTest() {
     fun serialization() {
         testModelCanBeConvertedToJsonString(
             apiCreatePayOnePaymentMethodRequestJson,
-            ApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.CARD),
+            createApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.CARD),
         )
         testJsonStringCanBeConvertedToModel(
-            ApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.CARD),
+            createApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.CARD),
             apiCreatePayOnePaymentMethodRequestJson,
         )
     }
@@ -19,10 +20,10 @@ internal class ApiCreatePayOnePaymentMethodRequestTest : IokiApiModelTest() {
     fun serializationPaypal() {
         testModelCanBeConvertedToJsonString(
             apiCreatePayOnePaymentMethodRequestPaypalJson,
-            ApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.PAYPAL),
+            createApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.PAYPAL),
         )
         testJsonStringCanBeConvertedToModel(
-            ApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.PAYPAL),
+            createApiCreatePayOnePaymentMethodRequest(type = ApiPayOneType.PAYPAL),
             apiCreatePayOnePaymentMethodRequestPaypalJson,
         )
     }

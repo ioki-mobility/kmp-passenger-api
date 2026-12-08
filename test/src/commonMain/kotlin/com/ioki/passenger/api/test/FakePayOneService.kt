@@ -10,6 +10,7 @@ public open class FakePayOneService : PayOneService {
     override suspend fun getPayOneUrl(paymentMethodType: ApiPayOneType): ApiResult<ApiPayOneUrlResponse> =
         error("Not overridden")
 
-    override suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse> =
-        error("Not overridden")
+    override suspend fun createPayOnePaymentMethodFromGooglePayWallet(
+        walletToken: String,
+    ): ApiResult<ApiPaymentMethodResponse> = error("Not overridden")
 }

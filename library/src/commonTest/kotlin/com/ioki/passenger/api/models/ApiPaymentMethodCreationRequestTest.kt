@@ -13,6 +13,8 @@ internal class ApiPaymentMethodCreationRequestTest : IokiApiModelTest() {
                     stripePaymentMethodId = null,
                     braintreeNonce = null,
                     paypalSecureElement = null,
+                    wallet = null,
+                    walletToken = null,
                 ),
             )
         testJsonStringCanBeConvertedToModel(model, paymentMethodCreationRequestMinimal)
@@ -29,6 +31,8 @@ internal class ApiPaymentMethodCreationRequestTest : IokiApiModelTest() {
                     stripePaymentMethodId = "stripe_method_id",
                     braintreeNonce = "braintree_nonce",
                     paypalSecureElement = "paypal_secure_element",
+                    wallet = null,
+                    walletToken = null,
                 ),
             )
         testJsonStringCanBeConvertedToModel(model, paymentMethodCreationRequest)

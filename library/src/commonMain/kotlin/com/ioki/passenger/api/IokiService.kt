@@ -320,7 +320,9 @@ public interface LogPayService {
 public interface PayOneService {
     public suspend fun getPayOneUrl(paymentMethodType: ApiPayOneType): ApiResult<ApiPayOneUrlResponse>
 
-    public suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse>
+    public suspend fun createPayOnePaymentMethodFromGooglePayWallet(
+        walletToken: String,
+    ): ApiResult<ApiPaymentMethodResponse>
 }
 
 public interface StripeService {
@@ -785,21 +787,22 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
             requestStripeSetupIntent()
         }
 
-    override suspend fun createPaymentMethodFromWallet(walletToken: String): ApiResult<ApiPaymentMethodResponse> =
-        apiCall<ApiBody<ApiPaymentMethodResponse>, ApiPaymentMethodResponse> {
-            val data = ApiPaymentMethodCreationRequest(
-                paymentMethodType = "payone",
-                attached = false,
-                details = ApiPaymentMethodCreationRequest.Details(
-                    stripePaymentMethodId = null,
-                    braintreeNonce = null,
-                    paypalSecureElement = null,
-                    wallet = "google_pay",
-                    walletToken = walletToken,
-                ),
-            )
-            createPaymentMethod(body = ApiBody(data))
-        }
+    override suspend fun createPayOnePaymentMethodFromGooglePayWallet(
+        walletToken: String,
+    ): ApiResult<ApiPaymentMethodResponse> = apiCall<ApiBody<ApiPaymentMethodResponse>, ApiPaymentMethodResponse> {
+        val data = ApiPaymentMethodCreationRequest(
+            paymentMethodType = "payone",
+            attached = false,
+            details = ApiPaymentMethodCreationRequest.Details(
+                stripePaymentMethodId = null,
+                braintreeNonce = null,
+                paypalSecureElement = null,
+                wallet = "google_pay",
+                walletToken = walletToken,
+            ),
+        )
+        createPaymentMethod(body = ApiBody(data))
+    }
 
     override suspend fun createPaymentMethodFromStripePaymentMethod(
         stripePaymentMethodId: String,
@@ -810,8 +813,10 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
             attached = attached,
             details = ApiPaymentMethodCreationRequest.Details(
                 stripePaymentMethodId = stripePaymentMethodId,
-                null,
-                null,
+                braintreeNonce = null,
+                paypalSecureElement = null,
+                wallet = null,
+                walletToken = null,
             ),
         )
         createPaymentMethod(body = ApiBody(data))
@@ -828,6 +833,8 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
                 braintreeNonce = braintreeNonce,
                 paypalSecureElement = paypalSecureElement,
                 stripePaymentMethodId = null,
+                wallet = null,
+                walletToken = null,
             ),
         )
         createPaymentMethod(body = ApiBody(data))
