@@ -106,6 +106,7 @@ import io.ktor.client.call.body
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import io.ktor.utils.io.ClosedByteChannelException
 import kotlin.coroutines.cancellation.CancellationException
@@ -1019,7 +1020,7 @@ internal suspend fun mapApiError(
     failedResponse: HttpResponse,
     interceptors: Collection<ApiErrorInterceptor>,
 ): Result.Failure<Error.Api> {
-    val apiErrorBody = failedResponse.body<ApiErrorBody?>()
+    val apiErrorBody = if (failedResponse.bodyAsText().isBlank()) null else failedResponse.body<ApiErrorBody?>()
     val code = failedResponse.status.value
     // 502 happens when Google runs internal tests. Catching it here prevents it from being reported as an error
     val apiErrors = if (code == HttpStatusCode.BAD_GATEWAY_502) emptyList() else apiErrorBody?.apiErrors ?: emptyList()
