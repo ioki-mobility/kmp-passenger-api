@@ -31,6 +31,7 @@ class MapSuccessTest {
         preferredVerificationChannel = ApiVerificationChannelType.EMAIL,
         signInVerificationChannels = listOf(ApiVerificationChannelType.SMS),
         signUpVerificationChannels = listOf(ApiVerificationChannelType.SMS, ApiVerificationChannelType.EMAIL),
+        ssoChannels = emptyList(),
     )
 
     @Test
@@ -52,7 +53,8 @@ class MapSuccessTest {
                     "sms_support_number": "+0987654321",
                     "preferred_verification_channel": "email",
                     "signin_verification_channels": ["sms"],
-                    "signup_verification_channels": ["sms", "email"]
+                    "signup_verification_channels": ["sms", "email"],
+                    "sso_channels": []
                   },
                   "meta": {
                     "page": 1,
@@ -89,7 +91,8 @@ class MapSuccessTest {
                   "sms_support_number": "+0987654321",
                   "preferred_verification_channel": "email",
                   "signin_verification_channels": ["sms"],
-                  "signup_verification_channels": ["sms", "email"]
+                  "signup_verification_channels": ["sms", "email"],
+                  "sso_channels": []
                 }
             """.trimIndent(),
         )
