@@ -66,7 +66,12 @@ internal class IokiApi(private val client: IokiHttpClient, private val authHeade
             setBody(body)
         }
 
-    suspend fun requestApiToken(body: ApiBody<ApiRequestTokenRequest>): HttpResponse =
+    suspend fun requestApiToken(body: ApiBody<ApiRequestTokenRequest.Claim>): HttpResponse =
+        client.post("/api/passenger/request_tokens") {
+            setBody(body)
+        }
+
+    suspend fun requestSsoApiToken(body: ApiBody<ApiRequestTokenRequest.Sso>): HttpResponse =
         client.post("/api/passenger/request_tokens") {
             setBody(body)
         }

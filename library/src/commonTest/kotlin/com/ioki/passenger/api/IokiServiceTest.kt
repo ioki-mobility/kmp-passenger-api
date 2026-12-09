@@ -1,6 +1,8 @@
 package com.ioki.passenger.api
 
 import com.ioki.passenger.api.models.ApiAuthenticatedUserResponse
+import com.ioki.passenger.api.models.ApiRequestTokenRequest
+import com.ioki.passenger.api.models.ApiVerificationChannelType
 import com.ioki.passenger.api.result.Error
 import com.ioki.passenger.api.result.SuccessData
 import com.ioki.passenger.api.result.value
@@ -9,9 +11,14 @@ import com.ioki.result.failureOrNull
 import com.ioki.result.map
 import com.ioki.result.mapFailure
 import com.ioki.result.successOrNull
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.utils.io.ByteReadChannel
 import kotlinx.coroutines.test.runTest
@@ -110,9 +117,66 @@ class IokiServiceTest {
 
         user.shouldBeInstanceOf<Result.Failure<Error.Connectivity>>()
     }
+
+    @Test
+    fun `requestApiToken with claim request posts claim channel and code without authorization`() = runTest {
+        val client = FakeHttpClient(HttpStatusCode.Created, ByteReadChannel(text = requestTokenResponse))
+        val iokiService = IokiService(
+            accessTokenProvider = FakeAccessTokenProvider(accessToken = "token"),
+            iokiHttpClient = client,
+        )
+
+        val result = iokiService.requestApiToken(
+            ApiRequestTokenRequest.Claim(
+                claim = "+491601234567",
+                channel = ApiVerificationChannelType.SMS,
+                code = "123456",
+            ),
+        )
+
+        result.successOrNull()?.value?.token shouldBe "new-token"
+        val sentRequest = (client.engine as MockEngine).requestHistory.first()
+        sentRequest.method shouldBe HttpMethod.Post
+        sentRequest.url.encodedPath shouldBe "/api/passenger/request_tokens"
+        sentRequest.headers[HttpHeaders.Authorization].shouldBeNull()
+        sentRequest.body.toByteArray().decodeToString() shouldBe
+            """{"data":{"claim":"+491601234567","channel":"sms","code":"123456"}}"""
+    }
+
+    @Test
+    fun `requestApiToken with sso request posts code and verifier without authorization`() = runTest {
+        val client = FakeHttpClient(HttpStatusCode.Created, ByteReadChannel(text = requestTokenResponse))
+        val iokiService = IokiService(
+            accessTokenProvider = FakeAccessTokenProvider(accessToken = "token"),
+            iokiHttpClient = client,
+        )
+
+        val result = iokiService.requestApiToken(
+            ApiRequestTokenRequest.Sso(code = "abc123", codeVerifier = "verifier456"),
+        )
+
+        result.successOrNull()?.value?.token shouldBe "new-token"
+        val sentRequest = (client.engine as MockEngine).requestHistory.first()
+        sentRequest.method shouldBe HttpMethod.Post
+        sentRequest.url.encodedPath shouldBe "/api/passenger/request_tokens"
+        sentRequest.headers[HttpHeaders.Authorization].shouldBeNull()
+        sentRequest.body.toByteArray().decodeToString() shouldBe
+            """{"data":{"code":"abc123","code_verifier":"verifier456"}}"""
+    }
 }
 
 private class FakeAccessTokenProvider(override var accessToken: String? = "") : AccessTokenProvider
+
+private val requestTokenResponse = """
+{
+  "data": {
+    "type": "request_token",
+    "id": "rqt_1",
+    "token": "new-token",
+    "user_id": "usr_1"
+  }
+}
+"""
 
 private val authenticatedUser = """
 {

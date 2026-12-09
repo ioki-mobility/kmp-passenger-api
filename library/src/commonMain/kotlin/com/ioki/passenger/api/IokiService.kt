@@ -454,7 +454,10 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
 
     override suspend fun requestApiToken(request: ApiRequestTokenRequest): ApiResult<ApiRequestTokenResponse> =
         apiCall<ApiBody<ApiRequestTokenResponse>, ApiRequestTokenResponse> {
-            requestApiToken(ApiBody(request))
+            when (request) {
+                is ApiRequestTokenRequest.Claim -> requestApiToken(ApiBody(request))
+                is ApiRequestTokenRequest.Sso -> requestSsoApiToken(ApiBody(request))
+            }
         }
 
     override suspend fun createRide(request: ApiRideRequest): ApiResult<ApiRideResponse> =
