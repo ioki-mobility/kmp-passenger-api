@@ -21,7 +21,7 @@ kotlin {
     jvm()
     androidLibrary {
         namespace = "com.ioki.passenger.api.test"
-        compileSdk = 34
+        compileSdk = 37
         minSdk = 26
     }
     iosX64()
