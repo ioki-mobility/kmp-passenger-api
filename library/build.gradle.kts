@@ -21,7 +21,7 @@ kotlin {
     jvm()
     androidLibrary {
         namespace = "com.ioki.passenger.api"
-        compileSdk = 34
+        compileSdk = 37
         minSdk = 26
         withHostTest {}
         optimization {
