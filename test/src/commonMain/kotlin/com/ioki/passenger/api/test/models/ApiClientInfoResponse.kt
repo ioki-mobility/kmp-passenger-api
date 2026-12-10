@@ -18,6 +18,7 @@ public fun createApiClientInfoResponse(
     preferredVerificationChannel: ApiVerificationChannelType? = null,
     signInVerificationChannels: List<ApiVerificationChannelType> = emptyList(),
     signUpVerificationChannels: List<ApiVerificationChannelType> = emptyList(),
+    ssoChannels: List<ApiClientInfoResponse.SsoChannel> = emptyList(),
 ): ApiClientInfoResponse = ApiClientInfoResponse(
     distributionUrl = distributionUrl,
     termsOfServiceUrl = termsOfServiceUrl,
@@ -33,4 +34,12 @@ public fun createApiClientInfoResponse(
     preferredVerificationChannel = preferredVerificationChannel,
     signInVerificationChannels = signInVerificationChannels,
     signUpVerificationChannels = signUpVerificationChannels,
+    ssoChannels = ssoChannels,
 )
+
+public fun createApiClientInfoResponseSsoChannel(
+    slug: String = "",
+    localizedLabel: String = "",
+    url: String = "",
+): ApiClientInfoResponse.SsoChannel =
+    ApiClientInfoResponse.SsoChannel(slug = slug, localizedLabel = localizedLabel, url = url)

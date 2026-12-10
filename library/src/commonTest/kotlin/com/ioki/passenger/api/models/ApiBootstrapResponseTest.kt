@@ -95,7 +95,8 @@ private val bootstrapMinimal =
     "phone_number_required": false,
     "email_address_required": false,
     "signin_verification_channels": [],
-    "signup_verification_channels": []
+    "signup_verification_channels": [],
+    "sso_channels": []
   },
   "rides_with_failed_payments": [],
   "renewable_ticketing_vouchers": [],
@@ -139,7 +140,8 @@ private val bootstrap =
     "phone_number_required": false,
     "email_address_required": false,
     "signin_verification_channels": [],
-    "signup_verification_channels": []
+    "signup_verification_channels": [],
+    "sso_channels": []
   },
   "rides_with_failed_payments": [],
   "renewable_ticketing_vouchers": [],

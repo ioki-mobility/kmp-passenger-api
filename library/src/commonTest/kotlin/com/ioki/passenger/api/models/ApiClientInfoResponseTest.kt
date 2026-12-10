@@ -1,6 +1,7 @@
 package com.ioki.passenger.api.models
 
 import com.ioki.passenger.api.test.models.createApiClientInfoResponse
+import com.ioki.passenger.api.test.models.createApiClientInfoResponseSsoChannel
 import kotlin.test.Test
 
 internal class ApiClientInfoResponseTest : IokiApiModelTest() {
@@ -20,10 +21,18 @@ internal class ApiClientInfoResponseTest : IokiApiModelTest() {
                 supportPhoneNumber = "+16465550192",
                 smsPhoneNumber = "+16465550199",
                 preferredVerificationChannel = ApiVerificationChannelType.EMAIL,
-                signInVerificationChannels = listOf(ApiVerificationChannelType.SMS),
+                signInVerificationChannels = listOf(ApiVerificationChannelType.SMS, ApiVerificationChannelType.SSO),
                 signUpVerificationChannels = listOf(
                     ApiVerificationChannelType.SMS,
                     ApiVerificationChannelType.EMAIL,
+                    ApiVerificationChannelType.SSO,
+                ),
+                ssoChannels = listOf(
+                    createApiClientInfoResponseSsoChannel(
+                        slug = "example",
+                        localizedLabel = "Log in with Example",
+                        url = "https://example.com/sso/start",
+                    ),
                 ),
             ),
             clientInfo,
@@ -62,8 +71,16 @@ private val clientInfo =
     "support_phone_number": "+16465550192",
     "sms_support_number": "+16465550199",
     "preferred_verification_channel": "email",
-    "signin_verification_channels": ["sms"],
-    "signup_verification_channels": ["sms", "email"]
+    "signin_verification_channels": ["sms", "sso"],
+    "signup_verification_channels": ["sms", "email", "sso"],
+    "sso_channels": [
+        {
+            "type": "sso_channel",
+            "slug": "example",
+            "localized_label": "Log in with Example",
+            "url": "https://example.com/sso/start"
+        }
+    ]
 }
 """
 
@@ -76,6 +93,7 @@ private val clientInfoMinimal =
     "phone_number_required": false,
     "email_address_required": false,
     "signin_verification_channels": [],
-    "signup_verification_channels": []
+    "signup_verification_channels": [],
+    "sso_channels": []
 }
 """

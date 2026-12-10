@@ -22,4 +22,12 @@ public data class ApiClientInfoResponse(
     val signInVerificationChannels: List<ApiVerificationChannelType>,
     @SerialName(value = "signup_verification_channels")
     val signUpVerificationChannels: List<ApiVerificationChannelType>,
-)
+    @SerialName(value = "sso_channels") val ssoChannels: List<SsoChannel>,
+) {
+    @Serializable
+    public data class SsoChannel(
+        val slug: String,
+        @SerialName(value = "localized_label") val localizedLabel: String,
+        val url: String,
+    )
+}

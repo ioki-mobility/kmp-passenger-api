@@ -14,6 +14,9 @@ public enum class ApiVerificationChannelType {
 
     @SerialName(value = "email")
     EMAIL,
+
+    @SerialName(value = "sso")
+    SSO,
     UNSUPPORTED,
 }
 
@@ -25,6 +28,7 @@ internal object ApiVerificationChannelTypeSerializer : KSerializer<ApiVerificati
             when (value) {
                 ApiVerificationChannelType.SMS -> "sms"
                 ApiVerificationChannelType.EMAIL -> "email"
+                ApiVerificationChannelType.SSO -> "sso"
                 ApiVerificationChannelType.UNSUPPORTED -> "unsupported"
             },
         )
@@ -33,6 +37,7 @@ internal object ApiVerificationChannelTypeSerializer : KSerializer<ApiVerificati
     override fun deserialize(decoder: Decoder): ApiVerificationChannelType = when (decoder.decodeString()) {
         "sms" -> ApiVerificationChannelType.SMS
         "email" -> ApiVerificationChannelType.EMAIL
+        "sso" -> ApiVerificationChannelType.SSO
         else -> ApiVerificationChannelType.UNSUPPORTED
     }
 }
