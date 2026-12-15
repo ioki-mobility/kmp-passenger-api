@@ -565,8 +565,9 @@ internal class IokiApi(private val client: IokiHttpClient, private val authHeade
     }
 
     suspend fun getRideTemplate(productId: String): HttpResponse =
-        client.get(urlString = "/api/passenger/user/ride_template/$productId") {
+        client.get(urlString = "/api/passenger/user/ride_template/") {
             header("Authorization", accessToken)
+            url.parameters.append("product_id", productId)
         }
 }
 
