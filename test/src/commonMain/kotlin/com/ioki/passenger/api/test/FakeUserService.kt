@@ -36,5 +36,6 @@ public open class FakeUserService : UserService {
     override suspend fun userLocations(request: ApiUserLocationsRequest): ApiResult<List<ApiUserLocation>> =
         error("Not overridden")
 
-    override suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse> = error("Not overridden")
+    override suspend fun getRideTemplate(productId: String): ApiResult<ApiRideTemplateResponse> =
+        error("Not overridden")
 }

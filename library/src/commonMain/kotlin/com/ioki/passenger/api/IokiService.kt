@@ -206,7 +206,7 @@ public interface UserService {
 
     public suspend fun userLocations(request: ApiUserLocationsRequest): ApiResult<List<ApiUserLocation>>
 
-    public suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse>
+    public suspend fun getRideTemplate(productId: String): ApiResult<ApiRideTemplateResponse>
 }
 
 public interface MarketingService {
@@ -972,9 +972,9 @@ private class DefaultIokiService(private val iokiApi: IokiApi, private val inter
             getNotification(id)
         }
 
-    override suspend fun getRideTemplate(): ApiResult<ApiRideTemplateResponse> =
+    override suspend fun getRideTemplate(productId: String): ApiResult<ApiRideTemplateResponse> =
         apiCall<ApiBody<ApiRideTemplateResponse>, ApiRideTemplateResponse> {
-            getRideTemplate()
+            getRideTemplate(productId)
         }
 
     private suspend inline fun <reified R, reified T> apiCall(
